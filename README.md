@@ -63,5 +63,6 @@ For other changes, a CSS snippet can use these classes and variables. All signal
 - `npm run build` creates `main.js`. `npm run dev` rebuilds it after each change.
 - `npm test` checks the rules of JOTS.
 - `npm run lint` checks the code against the guidelines of Obsidian.
+- A version tag pushed to GitHub creates a draft release with the built files.
 
 The rules of JOTS are in `src/signals.ts`. `src/editor.ts` applies them to the editor, and `src/reading.ts` to Reading view.
