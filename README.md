@@ -4,6 +4,10 @@ This plugin highlights [JOTS](https://github.com/alihanayaz/jots) signals in Obs
 
 Highlighting does not change the text of a note. The same notes work without the plugin.
 
+A note with signals, and the same note with **Show words** turned on:
+
+![A note with highlighted signals, and the same note with words instead of signals](assets/notes.png)
+
 ## Features
 
 - Signals are highlighted in Source mode, in Live Preview and in Reading view.
