@@ -18,11 +18,11 @@ A note with signals, and the same note with **Show words** turned on:
 
 ## Installation
 
-Obsidian 1.13 or later is required.
+The plugin is in the [community directory](https://community.obsidian.md/plugins/jots) and requires Obsidian 1.13 or later.
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/alihanayaz/obsidian-jots/releases/latest).
-2. Copy them to the folder `.obsidian/plugins/jots` in the vault.
-3. Reload Obsidian and turn on **JOTS** under **Settings → Community plugins**.
+1. Open **Settings → Community plugins → Browse**.
+2. Search for **JOTS**.
+3. Select **Install**, then **Enable**.
 
 ## Command
 
