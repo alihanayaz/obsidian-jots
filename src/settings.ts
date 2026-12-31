@@ -44,7 +44,7 @@ export class JotsSettingTab extends PluginSettingTab {
     return [
       {
         name: 'Style',
-        desc: 'Subtle changes the text. Strong also adds a background.',
+        desc: 'Subtle colors the signals. Strong also adds a background.',
         control: { type: 'dropdown', key: 'style', options: { subtle: 'Subtle', strong: 'Strong' } },
       },
       {
