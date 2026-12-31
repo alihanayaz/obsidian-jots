@@ -20,7 +20,7 @@ export default class JotsPlugin extends Plugin {
       editorCallback: (editor) => {
         // @ts-expect-error
         const view = editor.cm as EditorView;
-        if (!closeSignal(view)) new Notice('No doubt or question on this line.');
+        if (!closeSignal(view)) new Notice('No signal to close or reopen on this line.');
       },
     });
   }
