@@ -1,0 +1,10 @@
+{
+  "id": "jots",
+  "name": "JOTS",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Highlight JOTS signals for importance, doubt, arguments, open questions and comments.",
+  "author": "Alihan Ayaz",
+  "authorUrl": "https://github.com/alihanayaz",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,81 @@
+body {
+  --jots-weight-color: color-mix(in srgb, var(--color-orange) 65%, var(--text-normal));
+  --jots-doubt-color: color-mix(in srgb, var(--color-purple) 65%, var(--text-normal));
+  --jots-refuted-color: color-mix(in srgb, var(--color-red) 65%, var(--text-normal));
+  --jots-support-color: color-mix(in srgb, var(--color-green) 65%, var(--text-normal));
+  --jots-objection-color: color-mix(in srgb, var(--color-red) 65%, var(--text-normal));
+  --jots-research-color: color-mix(in srgb, var(--color-blue) 65%, var(--text-normal));
+  --jots-closed-color: color-mix(in srgb, var(--text-muted) 80%, var(--background-primary));
+  --jots-comment-color: var(--text-muted);
+}
+
+.jots-signal {
+  --jots-on: 0;
+  --jots-color: initial;
+  color: var(--jots-color, inherit);
+}
+
+body:not(.jots-off-weight) .jots-weight {
+  --jots-on: 1;
+  --jots-color: var(--jots-weight-color);
+  font-weight: var(--font-semibold);
+}
+
+body:not(.jots-off-doubt) .jots-doubt {
+  --jots-on: 1;
+  --jots-color: var(--jots-doubt-color);
+  font-weight: var(--font-semibold);
+}
+
+body:not(.jots-off-refuted) .jots-refuted {
+  --jots-on: 1;
+  --jots-color: var(--jots-refuted-color);
+  font-weight: var(--font-semibold);
+}
+
+body:not(.jots-off-support) .jots-support {
+  --jots-on: 1;
+  --jots-color: var(--jots-support-color);
+}
+
+body:not(.jots-off-objection) .jots-objection {
+  --jots-on: 1;
+  --jots-color: var(--jots-objection-color);
+}
+
+body:not(.jots-off-research) .jots-research {
+  --jots-on: 1;
+  --jots-color: var(--jots-research-color);
+  font-weight: var(--font-semibold);
+}
+
+body:not(.jots-off-closed) :is(.jots-confirmed, .jots-researched) {
+  --jots-on: 1;
+  --jots-color: var(--jots-closed-color);
+}
+
+body:not(.jots-off-comment) .jots-comment {
+  --jots-on: 1;
+  --jots-color: var(--jots-comment-color);
+  font-style: italic;
+}
+
+.jots-strong .jots-signal:not(.jots-confirmed, .jots-researched, .jots-comment) {
+  background-color: color-mix(in srgb, var(--jots-color, transparent) 15%, transparent);
+  border-radius: 0.2em;
+}
+
+.jots-strong:not(.jots-off-weight) .jots-high {
+  color: var(--background-primary);
+  background-color: var(--jots-color);
+  padding: 0 0.2em;
+}
+
+.jots-words .jots-symbol::before {
+  content: attr(data-word);
+  font-size: calc(var(--jots-on) * 1em);
+}
+
+.jots-words .jots-raw {
+  font-size: calc((1 - var(--jots-on)) * 1em);
+}

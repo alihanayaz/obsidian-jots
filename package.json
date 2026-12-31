@@ -1,0 +1,24 @@
+{
+  "name": "obsidian-jots",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "bundle": "esbuild src/main.ts --bundle --format=cjs --target=es2021 --external:obsidian --external:@codemirror/* --outfile=main.js",
+    "dev": "npm run bundle -- --sourcemap=inline --watch",
+    "build": "tsc && npm run bundle -- --minify",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@codemirror/language": "^6.12.0",
+    "@codemirror/state": "6.5.0",
+    "@codemirror/view": "6.38.6",
+    "@types/node": "^22.15.17",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.4",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "~1.13.1",
+    "typescript": "^5.8.3"
+  }
+}
