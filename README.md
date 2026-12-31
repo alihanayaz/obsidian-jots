@@ -2,7 +2,7 @@
 
 This plugin highlights [JOTS](https://github.com/alihanayaz/jots) signals in Obsidian notes. It covers all signals of JOTS v1.0.
 
-Highlighting does not change the text of a note. The same notes work without the plugin.
+Highlighting does not change the text of a note, and the signals stay readable without the plugin.
 
 A note with signals, and the same note with **Show words** turned on:
 
@@ -36,7 +36,7 @@ A hotkey can be set under **Settings → Hotkeys**.
 
 ## Settings
 
-- **Style:** Subtle changes the text. Strong also adds a background.
+- **Style:** Subtle colors the signals. Strong also adds a background.
 - **Show words:** shows words instead of signals in Live Preview and in Reading view. In Live Preview, the signal itself appears when the cursor touches it. This is off by default.
 - **Highlighted signals:** a switch for each type of signal.
 - **Colors:** a color for each type of signal. By default, the colors follow the theme.
