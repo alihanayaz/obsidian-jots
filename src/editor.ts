@@ -1,8 +1,8 @@
-import { syntaxTree } from '@codemirror/language';
+import { forceParsing, syntaxTree } from '@codemirror/language';
 import type { EditorState } from '@codemirror/state';
-import { Decoration, type DecorationSet, type EditorView, ViewPlugin, type ViewUpdate, WidgetType } from '@codemirror/view';
-import { editorLivePreviewField } from 'obsidian';
-import { BLOCK_END, classNames, createSymbol, findSignals, HIDDEN, type Signal } from './signals';
+import { Decoration, type DecorationSet, EditorView, ViewPlugin, type ViewUpdate, WidgetType } from '@codemirror/view';
+import { editorLivePreviewField, Notice } from 'obsidian';
+import { BLOCK_END, classNames, createSymbol, findSignals, HIDDEN, isOpen, type Signal } from './signals';
 
 const HIDDEN_TEXT = [
   'hmd-codeblock',
@@ -80,7 +80,7 @@ class SymbolWidget extends WidgetType {
   }
 }
 
-export function closeSignal(view: EditorView): boolean {
+export function closeSignal(view: EditorView): void {
   const { state } = view;
   const cursor = state.selection.main.head;
   const line = state.doc.lineAt(cursor);
@@ -89,12 +89,32 @@ export function closeSignal(view: EditorView): boolean {
   const [signal] = signalsIn(state, cursor, cursor)
     .filter(({ next, from }) => next && from >= line.from && from <= line.to)
     .sort((a, b) => distance(a) - distance(b) || b.from - a.from);
-  if (!signal) return false;
+  if (!signal) {
+    new Notice('No signal to close or reopen on this line.');
+    return;
+  }
 
   const { from, symbol, next } = signal;
   const changes = state.changes({ from, to: from + symbol.length, insert: next });
   view.dispatch({ changes, selection: state.selection.map(changes, 1) });
-  return true;
+}
+
+export function goToNextOpenSignal(view: EditorView): void {
+  const { length } = view.state.doc;
+  forceParsing(view, length, 1000);
+
+  const cursor = view.state.selection.main.head;
+  const ends = signalsIn(view.state, 0, length)
+    .filter(isOpen)
+    .map(({ to }) => to)
+    .sort((a, b) => a - b);
+  const next = ends.find((end) => end > cursor) ?? ends[0];
+  if (!next) {
+    new Notice('No open signals in this note.');
+    return;
+  }
+
+  view.dispatch({ selection: { anchor: next }, effects: EditorView.scrollIntoView(next, { yMargin: 100 }) });
 }
 
 function signalsIn(state: EditorState, from: number, to: number): Signal[] {

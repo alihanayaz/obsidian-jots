@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLOCK_END, findSignals, HIDDEN } from '../src/signals.ts';
+import { BLOCK_END, findSignals, HIDDEN, isOpen } from '../src/signals.ts';
 
 const find = (text: string): string[] => findSignals(text).map(({ kind, from, to }) => `${kind} ${text.slice(from, to)}`);
 
@@ -75,6 +75,13 @@ test('the words of the signals', () => {
   assert.deepEqual(words('a (? source) b (?+ x) c (?- x)'), ['(doubtful:', '(confirmed:', '(refuted:']);
   assert.deepEqual(words('a (+ x) b (- x) c (: x)'), ['(support:', '(objection:', '(comment:']);
   assert.deepEqual(words('a (?) b (+) c (? )'), ['(doubtful', '(support', '(doubtful']);
+});
+
+test('open signals', () => {
+  const open = (text: string): string[] => findSignals(text).filter(isOpen).map(({ symbol }) => symbol);
+  assert.deepEqual(open('a ?? b (? x) c (?) d ;;'), ['??', '(?', '(?', ';;']);
+  assert.deepEqual(open('a ??+ b ??- c (?+ x) d (?- x) e ;;+'), []);
+  assert.deepEqual(open('a !! b !!! c (+ x) d (- x) e (: x)'), []);
 });
 
 test('closing a signal', () => {

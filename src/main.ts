@@ -1,6 +1,6 @@
 import type { EditorView } from '@codemirror/view';
-import { Notice, Plugin } from 'obsidian';
-import { closeSignal, highlighter } from './editor';
+import { Plugin } from 'obsidian';
+import { closeSignal, goToNextOpenSignal, highlighter } from './editor';
 import { highlightRendered } from './reading';
 import { applySettings, defaultSettings, type JotsSettings, JotsSettingTab } from './settings';
 
@@ -14,15 +14,8 @@ export default class JotsPlugin extends Plugin {
 
     this.registerEditorExtension(highlighter);
     this.registerMarkdownPostProcessor(highlightRendered);
-    this.addCommand({
-      id: 'close-signal',
-      name: 'Close or reopen signal',
-      editorCallback: (editor) => {
-        // @ts-expect-error
-        const view = editor.cm as EditorView;
-        if (!closeSignal(view)) new Notice('No signal to close or reopen on this line.');
-      },
-    });
+    this.addEditorCommand('close-signal', 'Close or reopen signal', closeSignal);
+    this.addEditorCommand('next-open-signal', 'Go to next open signal', goToNextOpenSignal);
   }
 
   onunload(): void {
@@ -36,6 +29,17 @@ export default class JotsPlugin extends Plugin {
   async saveSettings(): Promise<void> {
     this.applyToWindows(this.settings);
     await this.saveData(this.settings);
+  }
+
+  private addEditorCommand(id: string, name: string, run: (view: EditorView) => void): void {
+    this.addCommand({
+      id,
+      name,
+      editorCallback: (editor) => {
+        // @ts-expect-error
+        run(editor.cm as EditorView);
+      },
+    });
   }
 
   private async loadSettings(): Promise<void> {

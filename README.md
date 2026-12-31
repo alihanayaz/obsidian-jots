@@ -24,7 +24,7 @@ The plugin is in the [community directory](https://community.obsidian.md/plugins
 2. Search for **JOTS**.
 3. Select **Install**, then **Enable**.
 
-## Command
+## Commands
 
 **Close or reopen signal** gives a doubt or a question its next result. It changes the one nearest to the cursor, on the same line:
 
@@ -32,7 +32,9 @@ The plugin is in the [community directory](https://community.obsidian.md/plugins
 - `(? source)` becomes `(?+ source)`, then `(?- source)`, then `(? source)` again.
 - `;;` becomes `;;+`, then `;;` again.
 
-A hotkey can be set under **Settings → Hotkeys**.
+**Go to next open signal** moves the cursor to the next `??`, `(?)` or `;;` in the note. After the last one, it starts again at the top.
+
+Hotkeys can be set under **Settings → Hotkeys**.
 
 ## Settings
 

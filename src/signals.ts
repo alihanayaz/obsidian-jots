@@ -57,6 +57,10 @@ function closingBracket(text: string, from: number): number {
   return -1;
 }
 
+export function isOpen({ kind }: Signal): boolean {
+  return kind === 'doubt' || kind === 'research';
+}
+
 export function classNames({ kind, symbol }: Signal): string {
   return `jots-signal jots-${kind}${symbol === '!!!' ? ' jots-high' : ''}`;
 }
