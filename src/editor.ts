@@ -88,7 +88,7 @@ export function closeSignal(view: EditorView): boolean {
 
   const [signal] = signalsIn(state, cursor, cursor)
     .filter(({ next, from }) => next && from >= line.from && from <= line.to)
-    .sort((a, b) => distance(a) - distance(b));
+    .sort((a, b) => distance(a) - distance(b) || b.from - a.from);
   if (!signal) return false;
 
   const { from, symbol, next } = signal;
