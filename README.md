@@ -26,6 +26,10 @@ The plugin is in the [community directory](https://community.obsidian.md/plugins
 
 ## Commands
 
+The plugin has two commands. In this demo, the two lines at the bottom explain each step:
+
+![Moving to the open signals in a note and closing them one by one](assets/commands.gif)
+
 **Close or reopen signal** gives a doubt or a question its next result. It changes the one nearest to the cursor, on the same line:
 
 - `??` becomes `??+`, then `??-`, then `??` again.
