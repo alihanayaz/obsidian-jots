@@ -63,12 +63,6 @@ For other changes, a CSS snippet can use these classes and variables. All signal
 | `;;+` | `jots-researched` | `--jots-closed-color` |
 | `(: text)` | `jots-comment` | `--jots-comment-color` |
 
-## Development
+## Contributing
 
-- `npm install` installs the tools.
-- `npm run build` creates `main.js`. `npm run dev` rebuilds it after each change.
-- `npm test` checks the rules of JOTS.
-- `npm run lint` checks the code against the guidelines of Obsidian.
-- A version tag pushed to GitHub creates a draft release with the built files.
-
-The rules of JOTS are in `src/signals.ts`. `src/editor.ts` applies them to the editor, and `src/reading.ts` to Reading view.
+[CONTRIBUTING.md](https://github.com/alihanayaz/obsidian-jots/blob/master/CONTRIBUTING.md) describes how to report a problem and how to build the plugin.
